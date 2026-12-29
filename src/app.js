@@ -177,3 +177,15 @@ if (checkerCard && finePointer.matches && !reducedMotion.matches) {
     checkerCard.style.transform = "";
   });
 }
+
+// Header / CTA anchor links: scroll in-page explicitly so they also work
+// inside embedded previews where default anchor jumps can be blocked.
+for (const link of document.querySelectorAll('a[href^="#"]')) {
+  link.addEventListener("click", (event) => {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", link.getAttribute("href"));
+  });
+}
