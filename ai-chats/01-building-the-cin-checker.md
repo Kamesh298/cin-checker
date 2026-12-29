@@ -3,6 +3,10 @@
 Tool: Muse (Meta AI assistant). Date: 29 December 2026.
 Candidate: D. Kameshwaran.
 
+Note on language: the first part of this conversation was in Thanglish
+(Tamil written in English letters). At the candidate's request, this export
+is presented entirely in English, with his messages translated faithfully.
+From that point on, the conversation itself continued in English.
 
 ---
 
@@ -196,6 +200,42 @@ Maharashtra, 2023.
 
 **Assistant:** Updated this export with the full conversation so far and pushed
 it to the ai-chats folder in the repo.
+
+**Kamesh:** Give me AI share link.
+
+**Assistant:** Muse has no public chat share button like ChatGPT, so the share
+link for submission is the public GitHub page of this export:
+github.com/Kamesh298/cin-checker/blob/main/ai-chats/01-building-the-cin-checker.md
+(verified open without sign-in), with a one-line explanation planned for the
+optional note field.
+
+**Kamesh:** Export the chat.
+
+**Assistant:** Exported the updated chat Markdown and shared the file.
+
+**Kamesh:** Let's do the video.
+
+**Assistant:** Gave recording setup (Loom) and a 5-minute flow: demo, architecture,
+decisions, steering the AI, and the package.json mistake — talking points, not a
+script.
+
+**Kamesh:** Fill the details. (on the FileSure submission page)
+
+**Assistant:** Filled live page, GitHub repo, AI chat export link and the note
+explaining Muse has no public chat share link. Left video empty, checkboxes
+unticked, did not send.
+
+**Kamesh:** Video link: Google Drive link to his recorded video.
+
+**Assistant:** Verified the Drive video opens without sign-in, filled the Video
+field; all four items showed "Added". Offered a final export push before sending.
+
+**Kamesh:** Sent the project himself, then asked to update the information.
+
+**Assistant:** Confirmation page read: "We've received your project", sent
+Tuesday 29 December at 1:17 pm IST, with live page, repo, 1 AI chat link and
+video listed. Next: FileSure reviews and emails the result; shortlisted
+candidates get a 30-minute video call.
 
 **Still to do after this chat:** publish the repo publicly on the candidate's
 GitHub, deploy the live page, verify both links open without sign-in, record
