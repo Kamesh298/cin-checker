@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CIN Checker — verify an Indian company's CIN format</title>
+  <meta name="description" content="Paste an Indian company's CIN to check its format and see what each part means, in plain language." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        CIN&nbsp;Checker
+        <span class="brand-sub">Company number tools</span>
+      </span>
+      <span class="header-status"><span class="status-dot" aria-hidden="true"></span> Format checker · runs in your browser · nothing stored</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Corporate Identification Number</p>
+        <h1>Is this CIN valid?</h1>
+        <p class="lede">
+          Every Indian company carries a 21-character CIN. Paste one below for an
+          instant verdict and a plain-language breakdown — listed or not, which
+          state, what year, what type of company.
+        </p>
+        <ul class="hero-points">
+          <li>Specific reasons when a CIN is wrong — not just “invalid”</li>
+          <li>Recognises LLPINs, PANs and GSTINs pasted by mistake</li>
+          <li>Handles lowercase and messy copy-paste</li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="glass-card">
+          <div class="glass-head">
+            <span class="glass-dot"></span><span class="glass-dot"></span><span class="glass-dot"></span>
+            <span class="glass-title">Company identity</span>
+          </div>
+          <p class="glass-cin">L<span>17110</span>MH<span>1973</span>PLC<span>019786</span></p>
+          <div class="glass-rows">
+            <div><span>Listing</span><strong>Listed</strong></div>
+            <div><span>State</span><strong>Maharashtra</strong></div>
+            <div><span>Type</span><strong>Public limited</strong></div>
+            <div><span>Since</span><strong>1973</strong></div>
+          </div>
+          <p class="glass-verdict">✓ Valid CIN format</p>
+        </div>
+        <div class="float-chip chip-a">21 characters</div>
+        <div class="float-chip chip-b">6 blocks decoded</div>
+        <div class="float-chip chip-c">LLPIN aware</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="checker card" aria-labelledby="checker-heading">
+      <div class="checker-head">
+        <h2 id="checker-heading">Check a CIN</h2>
+        <span class="checker-badge">21 characters · starts with L or U</span>
+      </div>
+      <form id="check-form" novalidate>
+        <label for="cin-input">Company CIN</label>
+        <div class="input-row">
+          <input
+            id="cin-input"
+            name="cin"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="e.g. L17110MH1973PLC019786"
+            aria-describedby="input-hint char-count"
+          />
+          <button type="button" id="check-btn" class="primary">Check CIN</button>
+          <button type="button" id="clear-btn" class="ghost">Clear</button>
+        </div>
+
+        <div class="segment-strip" id="segment-strip" aria-hidden="true">
+          <div class="strip-block" style="--w:1"><span class="strip-value"></span><span class="strip-label">Listed?</span></div>
+          <div class="strip-block" style="--w:5"><span class="strip-value"></span><span class="strip-label">Industry</span></div>
+          <div class="strip-block" style="--w:2"><span class="strip-value"></span><span class="strip-label">State</span></div>
+          <div class="strip-block" style="--w:4"><span class="strip-value"></span><span class="strip-label">Year</span></div>
+          <div class="strip-block" style="--w:3"><span class="strip-value"></span><span class="strip-label">Type</span></div>
+          <div class="strip-block" style="--w:6"><span class="strip-value"></span><span class="strip-label">Reg. no.</span></div>
+        </div>
+
+        <div class="input-meta">
+          <p id="input-hint" class="hint">Found on letterheads, invoices and the certificate of incorporation. Lowercase and stray spaces are fine.</p>
+          <p id="char-count" class="char-count" aria-hidden="true">0 / 21</p>
+        </div>
+      </form>
+
+      <div class="examples">
+        <span class="examples-label" id="examples-label">Try an example:</span>
+        <div class="chips" role="group" aria-labelledby="examples-label">
+          <button type="button" class="chip" data-example="L17110MH1973PLC019786">Valid CIN</button>
+          <button type="button" class="chip" data-example="  u62013mh2023ptc411571 ">Messy paste</button>
+          <button type="button" class="chip" data-example="AAA-1234">An LLPIN</button>
+          <button type="button" class="chip" data-example="U62013XX2099PTC411571">Bad state + future year</button>
+        </div>
+      </div>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="explainer">
+      <div class="explainer-main">
+        <p class="eyebrow eyebrow-dark">Anatomy of a CIN</p>
+        <h2>Six facts, fixed positions</h2>
+        <p class="explainer-lede">
+          A CIN isn't a random serial number. The Registrar of Companies builds it
+          from six blocks, so you can read a company's basics straight off its letterhead.
+        </p>
+        <ol class="anatomy">
+          <li><span class="anatomy-num">1</span><code>L</code><div><strong>Listing status</strong><span>L = listed on a stock exchange, U = unlisted</span></div></li>
+          <li><span class="anatomy-num">2</span><code>17110</code><div><strong>Industry code</strong><span>5-digit NIC code of the main activity declared at incorporation</span></div></li>
+          <li><span class="anatomy-num">3</span><code>MH</code><div><strong>State</strong><span>State or union territory of the registered office</span></div></li>
+          <li><span class="anatomy-num">4</span><code>1973</code><div><strong>Year</strong><span>Year of incorporation — a quick age check</span></div></li>
+          <li><span class="anatomy-num">5</span><code>PLC</code><div><strong>Company type</strong><span>PLC public, PTC private, OPC one-person, NPL Section 8</span></div></li>
+          <li><span class="anatomy-num">6</span><code>019786</code><div><strong>Registration number</strong><span>Serial number allotted by the Registrar</span></div></li>
+        </ol>
+      </div>
+
+      <aside class="explainer-side">
+        <div class="note card">
+          <h3>What this check can and can't tell you</h3>
+          <p>
+            This page verifies the <strong>format</strong>: length, characters, recognised
+            state and company-type codes, and whether the parts agree with each other.
+          </p>
+          <p>
+            A CIN that passes is well-formed — it doesn't prove the company exists,
+            is active, or is who it claims to be. Before you pay or sign anything,
+            confirm the number against MCA master data or a company-data service and
+            check the name and status match your documents.
+          </p>
+        </div>
+        <div class="note card">
+          <h3>Not a company? Different number.</h3>
+          <p>
+            LLPs get an <strong>LLPIN</strong> like <code>AAA-1234</code>, not a CIN. Paste one
+            here and we'll say so, instead of calling it invalid. The same goes for
+            a PAN or GSTIN pasted by mistake.
+          </p>
+        </div>
+        <div class="codes card">
+          <h3>Common company-type codes</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">PTC</th><td>Private limited</td></tr>
+              <tr><th scope="row">PLC</th><td>Public limited</td></tr>
+              <tr><th scope="row">OPC</th><td>One Person Company</td></tr>
+              <tr><th scope="row">NPL</th><td>Section 8 not-for-profit</td></tr>
+              <tr><th scope="row">FTC</th><td>Subsidiary of a foreign company</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span class="brand brand-footer">CIN&nbsp;Checker</span>
+      <p>Format rules researched from MCA practice. No company data is looked up, sent or stored — the check runs entirely on this page.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
