@@ -3,11 +3,6 @@
 Tool: Muse (Meta AI assistant). Date: 29 December 2026.
 Candidate: D. Kameshwaran.
 
-Note on language: the first part of this conversation was in Thanglish
-(Tamil written in English letters). At the candidate's request, this export
-is presented entirely in English, with his messages translated faithfully.
-From that point on, the conversation itself continued in English.
-
 ---
 
 **Kamesh:** I need to do the project. All the details are in this link:
